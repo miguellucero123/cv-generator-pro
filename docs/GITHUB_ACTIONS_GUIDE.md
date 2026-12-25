@@ -12,16 +12,14 @@ Ejecuta la suite de tests del backend en múltiples versiones de Node.js
 - Pull requests a `main` o `develop` que afecten el backend
 
 **Acciones que realiza:**
-- ✅ Instala dependencias
-- ✅ Ejecuta ESLint (cuando esté configurado)
+- ✅ Instala dependencias con `npm ci`
+- ✅ Ejecuta ESLint (informa hallazgos; no bloquea el job mientras el estilo del código no esté normalizado)
 - ✅ Ejecuta tests con Jest
 - ✅ Genera reporte de cobertura
-- ✅ Sube cobertura a Codecov
 
 **Versiones de Node.js testeadas:**
-- Node 16.x
-- Node 18.x
 - Node 20.x
+- Node 22.x
 
 ### 2. **Frontend Build & Test** (`frontend-build.yml`)
 Valida que la compilación del frontend sea correcta
@@ -32,14 +30,14 @@ Valida que la compilación del frontend sea correcta
 
 **Acciones que realiza:**
 - ✅ Instala dependencias
+- ✅ Ejecuta tests unitarios con Vitest
 - ✅ Ejecuta Vite build
 - ✅ Verifica tamaño del bundle
 - ✅ Reporta resultado
 
 **Versiones de Node.js testeadas:**
-- Node 16.x
-- Node 18.x
 - Node 20.x
+- Node 22.x
 
 ### 3. **Project Validation** (`validate.yml`)
 Valida la estructura y configuración general del proyecto
@@ -50,9 +48,10 @@ Valida la estructura y configuración general del proyecto
 
 **Acciones que realiza:**
 - ✅ Verifica estructura de carpetas
-- ✅ Valida archivos críticos
+- ✅ Valida archivos críticos, incluido `README.md`
 - ✅ Análisis de markdown (opcional)
-- ✅ Detección de secretos expuestos
+
+Los tres workflows también se pueden lanzar a mano con `workflow_dispatch`. Node 16 se retiró porque ya no tiene soporte. Si GitHub muestra 0 ejecuciones, revisar en Settings → Actions que las acciones estén habilitadas: el repositorio no tuvo actividad desde marzo de 2026.
 
 ## Ver el estado de los workflows
 

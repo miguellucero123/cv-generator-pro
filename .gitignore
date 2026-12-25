@@ -1,14 +1,21 @@
 # Dependencias
 node_modules/
 
-# Variables de entorno (contienen secretos)
+# Variables de entorno (secretos)
 .env
 .env.local
 .env.*.local
+!.env.example
 
 # Build / dist
 dist/
 build/
+
+# Cobertura y salidas locales de tests
+coverage/
+**/coverage/
+test-output*.txt
+share-test-output.txt
 
 # Logs
 *.log
