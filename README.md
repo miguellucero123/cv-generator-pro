@@ -1,49 +1,55 @@
 # CV Generator Pro
 
-Generador de currículums profesionales. El frontend es Vue 3 + Vite; el backend es Node.js + Express + MongoDB. Permite editar un CV, exportarlo a PDF, compartirlo y generar códigos QR.
+Generador de currículums. El frontend es Vue 3 y Vite. El backend es Node.js, Express y MongoDB. Permite editar un CV, exportarlo a PDF, compartirlo y generar un código QR.
 
-Guía de orientación original: [`START_HERE.md`](START_HERE.md). Índice de documentos: [`docs/DOCUMENTATION_INDEX.md`](docs/DOCUMENTATION_INDEX.md).
+Repositorio: https://github.com/miguellucero123/cv-generator-pro
+
+No hay una URL pública de esta aplicación verificada en esta revisión. El repositorio no tiene archivo `LICENSE`.
+
+La guía de orientación original sigue en [`START_HERE.md`](START_HERE.md). El índice largo de documentos está en [`docs/DOCUMENTATION_INDEX.md`](docs/DOCUMENTATION_INDEX.md).
 
 ## Estructura
 
 ```
 cv-generator-pro/
-├── cv-generator-backend/     API Express (CRUD, autenticación, tests Jest)
-├── metgo3d-cv-generator/     Frontend Vue 3 (editor, PDF, i18n)
-├── scripts/                  Automatización local (setup, dev, build)
-├── docs/                     Fases, informes, guías y salidas de tests
-├── START_HERE.md             Guía rápida
+├── cv-generator-backend/     API Express: CRUD, autenticación y pruebas Jest
+├── metgo3d-cv-generator/     Frontend Vue 3: editor, PDF e idiomas
+├── scripts/                  Setup, desarrollo y build en Windows
+├── docs/                     Fases, informes y guías
+├── START_HERE.md             Guía de primer uso
 └── README.md                 Este archivo
 ```
 
 ## Requisitos
 
-- Node.js 18 o superior
+- Node.js 18 o superior (`START_HERE.md`)
 - npm
 - Git
-- MongoDB local o una URI de MongoDB Atlas
+- MongoDB local, o una URI de MongoDB Atlas
 
-## Inicio rápido (Windows)
+## Inicio rápido en Windows
 
 ```powershell
 .\scripts\quickstart.ps1
 ```
 
-El script verifica requisitos, instala dependencias, crea los `.env` de ejemplo e inicia backend y frontend.
+El script revisa requisitos, instala dependencias, crea los `.env` desde los ejemplos e inicia backend y frontend.
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:5000
+- Frontend: http://localhost:5173 (puerto por defecto de Vite; `vite.config.js` no fija otro)
+- Backend: http://localhost:5000 (`PORT` en el `.env.example` del backend)
 
 ## Inicio manual
 
 ```powershell
-# Backend
 cd cv-generator-backend
 copy .env.example .env
 npm install
 npm run dev
+```
 
-# Frontend (otra terminal)
+En otra terminal:
+
+```powershell
 cd metgo3d-cv-generator
 copy .env.example .env
 npm install
@@ -52,10 +58,14 @@ npm run dev
 
 Variables mínimas:
 
-- `cv-generator-backend/.env`: `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL`
-- `metgo3d-cv-generator/.env`: `VITE_API_URL=http://localhost:5000/api`
+| Archivo | Variables |
+|---|---|
+| `cv-generator-backend/.env` | `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL` |
+| `metgo3d-cv-generator/.env` | `VITE_API_URL=http://localhost:5000/api` |
 
-No subas archivos `.env` reales. Usa solo los `.env.example` del repositorio.
+Los `.env.example` traen valores de marcador. Hay que reemplazar `JWT_SECRET` antes de cualquier uso que no sea local. Los `.env` reales no se suben al repositorio.
+
+OAuth de Google y LinkedIn, Cloudinary y SMTP son opcionales y están comentados o con marcadores en el ejemplo del backend. Sin esas claves, esas integraciones no quedan operativas.
 
 ## Pruebas y build
 
@@ -68,18 +78,19 @@ npm run test -- --run
 npm run build
 ```
 
+El frontend también tiene `npm run lint`. El backend de desarrollo usa `npm run dev` (nodemon). Producción del backend: `npm start`.
+
+## Qué no está aquí
+
+- Una base de usuarios real ni un despliegue de producción documentado.
+- Secretos de MongoDB, JWT, OAuth, Cloudinary o correo.
+
 ## Documentación
 
 | Tema | Archivo |
-|------|---------|
+|---|---|
 | Primeros pasos | [`START_HERE.md`](START_HERE.md) |
 | Scripts | [`scripts/SCRIPTS_GUIDE.md`](scripts/SCRIPTS_GUIDE.md) |
-| Análisis del proyecto | [`docs/PROJECT_REVIEW.md`](docs/PROJECT_REVIEW.md) |
-| Resumen | [`docs/EXECUTIVE_SUMMARY.md`](docs/EXECUTIVE_SUMMARY.md) |
-| Mejoras | [`docs/IMPROVEMENTS.md`](docs/IMPROVEMENTS.md) |
-| GitHub Actions | [`docs/GITHUB_ACTIONS_GUIDE.md`](docs/GITHUB_ACTIONS_GUIDE.md) |
+| Índice | [`docs/DOCUMENTATION_INDEX.md`](docs/DOCUMENTATION_INDEX.md) |
 | Docker | [`docs/DOCKER_GUIDE.md`](docs/DOCKER_GUIDE.md) |
-
-## Repositorio
-
-https://github.com/miguellucero123/cv-generator-pro
+| GitHub Actions | [`docs/GITHUB_ACTIONS_GUIDE.md`](docs/GITHUB_ACTIONS_GUIDE.md) |
