@@ -1,12 +1,12 @@
 # CV Generator Pro
 
-Generador de currículums. El frontend es Vue 3 y Vite. El backend es Node.js, Express y MongoDB. Permite editar un CV, exportarlo a PDF, compartirlo y generar un código QR.
+Soy Miguel Lucero. Este repositorio es mi generador de currículums: frontend en Vue 3 y Vite, backend en Node.js, Express y MongoDB. Permite editar un CV, exportarlo a PDF, compartirlo y generar un código QR.
 
 Repositorio: https://github.com/miguellucero123/cv-generator-pro
 
-No hay una URL pública de esta aplicación verificada en esta revisión. El repositorio no tiene archivo `LICENSE`.
+Licencia: [MIT](LICENSE).
 
-La guía de orientación original sigue en [`START_HERE.md`](START_HERE.md). El índice largo de documentos está en [`docs/DOCUMENTATION_INDEX.md`](docs/DOCUMENTATION_INDEX.md).
+La guía de orientación original está en [`START_HERE.md`](START_HERE.md). El índice de documentos está en [`docs/DOCUMENTATION_INDEX.md`](docs/DOCUMENTATION_INDEX.md).
 
 ## Estructura
 
@@ -16,6 +16,7 @@ cv-generator-pro/
 ├── metgo3d-cv-generator/     Frontend Vue 3: editor, PDF e idiomas
 ├── scripts/                  Setup, desarrollo y build en Windows
 ├── docs/                     Fases, informes y guías
+├── LICENSE                   Licencia MIT
 ├── START_HERE.md             Guía de primer uso
 └── README.md                 Este archivo
 ```
@@ -80,10 +81,10 @@ npm run build
 
 El frontend también tiene `npm run lint`. El backend de desarrollo usa `npm run dev` (nodemon). Producción del backend: `npm start`.
 
-## Qué no está aquí
+## Alcance actual
 
-- Una base de usuarios real ni un despliegue de producción documentado.
-- Secretos de MongoDB, JWT, OAuth, Cloudinary o correo.
+- Sin base de usuarios de producción ni despliegue documentado.
+- Sin secretos de MongoDB, JWT, OAuth, Cloudinary o correo en el repositorio.
 
 ## Documentación
 
