@@ -32,9 +32,11 @@ cv-generator-pro/
 ├── metgo3d-cv-generator/        👈 Vue 3 frontend (UI, editor)
 ├── scripts/                     👈 Automatización (setup, dev, build)
 │   └── SCRIPTS_GUIDE.md         👈 Lee esto para scripts
-├── PROJECT_REVIEW.md            👈 Análisis completo
-├── EXECUTIVE_SUMMARY.md         👈 Resumen visual
-├── IMPROVEMENTS.md              👈 Recomendaciones
+├── docs/                        👈 Fases, informes y salidas de tests
+│   ├── PROJECT_REVIEW.md        👈 Análisis completo
+│   ├── EXECUTIVE_SUMMARY.md     👈 Resumen visual
+│   └── IMPROVEMENTS.md          👈 Recomendaciones
+├── README.md                    👈 Entrada principal
 ├── START_HERE.md                👈 TÚ ESTÁS AQUÍ
 └── .git/                        👈 Repositorio Git
 ```
@@ -71,9 +73,9 @@ El backend estará en **http://localhost:5000**
 | Pregunta | Lee Esto |
 |----------|----------|
 | Cómo usar los scripts | [SCRIPTS_GUIDE.md](scripts/SCRIPTS_GUIDE.md) |
-| Análisis completo del proyecto | [PROJECT_REVIEW.md](PROJECT_REVIEW.md) |
-| Resumen visual y métricas | [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md) |
-| Qué mejorar primero | [IMPROVEMENTS.md](IMPROVEMENTS.md) |
+| Análisis completo del proyecto | [PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) |
+| Resumen visual y métricas | [EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md) |
+| Qué mejorar primero | [IMPROVEMENTS.md](docs/IMPROVEMENTS.md) |
 | Cómo contribuir | (Por crear) |
 
 ---
@@ -199,7 +201,7 @@ Deberías ver la interfaz del generador de CV.
 3. **CI/CD setup** (GitHub Actions)
 4. **Security hardening**
 
-Ver [IMPROVEMENTS.md](IMPROVEMENTS.md) para plan completo.
+Ver [IMPROVEMENTS.md](docs/IMPROVEMENTS.md) para plan completo.
 
 ---
 
@@ -374,9 +376,9 @@ git diff
 - GitHub: https://github.com/miguellucero123/cv-generator-pro
 
 **Documentos del Proyecto:**
-- [PROJECT_REVIEW.md](PROJECT_REVIEW.md) - Análisis completo
-- [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md) - Resumen visual
-- [IMPROVEMENTS.md](IMPROVEMENTS.md) - Plan de mejoras
+- [PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) - Análisis completo
+- [EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md) - Resumen visual
+- [IMPROVEMENTS.md](docs/IMPROVEMENTS.md) - Plan de mejoras
 - [SCRIPTS_GUIDE.md](scripts/SCRIPTS_GUIDE.md) - Guía de scripts
 
 **Tecnologías Clave:**
@@ -426,11 +428,11 @@ Esto hace todo automáticamente. ⚡
 
 ### Opción B: Leer primero
 
-Lee [PROJECT_REVIEW.md](PROJECT_REVIEW.md) para entender la arquitectura completa.
+Lee [PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md) para entender la arquitectura completa.
 
 ### Opción C: Plan detallado
 
-Lee [IMPROVEMENTS.md](IMPROVEMENTS.md) para ver qué mejorar.
+Lee [IMPROVEMENTS.md](docs/IMPROVEMENTS.md) para ver qué mejorar.
 
 ---
 
@@ -442,7 +444,7 @@ Este proyecto está **en buen estado** pero necesita:
 2. **Documentación** - API docs faltantes
 3. **CI/CD** - Automatización pendiente
 
-Antes de ir a producción con usuarios reales, implementa la **Fase 1** del plan en [IMPROVEMENTS.md](IMPROVEMENTS.md).
+Antes de ir a producción con usuarios reales, implementa la **Fase 1** del plan en [IMPROVEMENTS.md](docs/IMPROVEMENTS.md).
 
 ---
 
@@ -453,9 +455,9 @@ Antes de ir a producción con usuarios reales, implementa la **Fase 1** del plan
 Tanto si es tu primera vez como si has trabajado aquí antes, estos documentos te ayudarán:
 
 1. **Rápido:** `.\scripts\quickstart.ps1`
-2. **Entender:** [EXECUTIVE_SUMMARY.md](EXECUTIVE_SUMMARY.md)
-3. **Profundo:** [PROJECT_REVIEW.md](PROJECT_REVIEW.md)
-4. **Mejorar:** [IMPROVEMENTS.md](IMPROVEMENTS.md)
+2. **Entender:** [EXECUTIVE_SUMMARY.md](docs/EXECUTIVE_SUMMARY.md)
+3. **Profundo:** [PROJECT_REVIEW.md](docs/PROJECT_REVIEW.md)
+4. **Mejorar:** [IMPROVEMENTS.md](docs/IMPROVEMENTS.md)
 
 ¡Diviértete programando! 🚀
 

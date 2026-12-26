@@ -33,7 +33,7 @@ Instala dependencias en ambos proyectos y crea archivos `.env` si no existen.
 ## Estructura recomendada
 
 ```
-CV_Actualizado_Miguel_Lucero/
+cv-generator-pro/
 ├── metgo3d-cv-generator/    # Frontend Vue
 ├── cv-generator-backend/    # Backend Express
 ├── scripts/
@@ -41,8 +41,8 @@ CV_Actualizado_Miguel_Lucero/
 │   ├── dev-full.sh
 │   ├── setup.ps1
 │   └── README.md
-├── Fase_4_CV_2026.txt       # Propuestas y roadmap
-├── Fase_2_CV_2026.txt
-├── Fase_3_CV_2026.txt
-└── Miguel_Lucero_CV_2026.txt
+├── docs/                    # Fases, informes y salidas de tests
+│   └── historial-cv/        # Volcados históricos del CV
+├── README.md
+└── START_HERE.md
 ```

@@ -10,46 +10,54 @@ on:
     branches: [main, develop]
     paths:
       - "metgo3d-cv-generator/**"
+      - ".github/workflows/frontend-build.yml"
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [16.x, 18.x, 20.x]
+        node-version: [20.x, 22.x]
+
+    defaults:
+      run:
+        working-directory: metgo3d-cv-generator
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: "npm"
-          cache-dependency-path: "metgo3d-cv-generator/package-lock.json"
+          cache: npm
+          cache-dependency-path: metgo3d-cv-generator/package-lock.json
 
       - name: Install dependencies
-        run: |
-          cd metgo3d-cv-generator
-          npm ci
+        run: npm ci
+
+      - name: Run unit tests
+        run: npx vitest run
 
       - name: Build
-        run: |
-          cd metgo3d-cv-generator
-          npm run build
+        run: npm run build
 
       - name: Check build size
         run: |
-          cd metgo3d-cv-generator
           if [ -d dist ]; then
-            echo "✅ Build successful"
+            echo "Build successful"
             du -sh dist
+          else
+            echo "dist/ no se generó"
+            exit 1
           fi
 
       - name: Report Status
         if: always()
         run: |
-          echo "## ✅ Frontend Build Summary" >> $GITHUB_STEP_SUMMARY
-          echo "- Node.js ${{ matrix.node-version }}" >> $GITHUB_STEP_SUMMARY
-          echo "- Build: ✅" >> $GITHUB_STEP_SUMMARY
+          echo "## Frontend Build Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Node.js ${{ matrix.node-version }}" >> "$GITHUB_STEP_SUMMARY"
